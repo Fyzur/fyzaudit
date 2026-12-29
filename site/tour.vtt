@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00.600 --> 00:02.474
+Who has access to your payment system?
+
+00:02.654 --> 00:03.823
+How did they get it?
+
+00:04.003 --> 00:05.999
+And could you prove it to an auditor today?
+
+00:06.498 --> 00:15.764
+This is FyzAudit. It shows who has access in Active Directory, finds what is risky, helps you fix it safely, and keeps the evidence.
+
+00:15.944 --> 00:19.548
+It is free and open source. Let me show you everything it does.
+
+00:19.948 --> 00:25.170
+There is no installer. Extract the folder, and double-click Start FyzAudit.
+
+00:25.350 --> 00:29.758
+On a real domain, you also need Microsoft's Active Directory module.
+
+00:29.938 --> 00:36.641
+It opens in its own window, and uses the account you are already signed in with. It never asks for a password.
+
+00:36.821 --> 00:40.816
+Home shows what needs you: findings to look at, and audits that are due.
+
+00:40.996 --> 00:47.336
+Everyone you will see is made up. This is the built‑in demo company, so you can try it all without a domain.
+
+00:47.736 --> 00:49.460
+Every audit has its own tile.
+
+00:49.640 --> 00:52.049
+Check specific groups, or specific people.
+
+00:52.229 --> 00:57.220
+Check service accounts, people who left, and accounts that are inactive or disabled.
+
+00:57.400 --> 01:00.391
+See who has admin rights, and who has more than they need.
+
+01:00.571 --> 01:03.689
+And check your groups, and the settings of the domain itself.
+
+01:03.869 --> 01:08.415
+Further down are ready-made checks for just one thing, like groups with no owner.
+
+01:08.595 --> 01:10.741
+You can mix your own audit from any checks.
+
+01:10.921 --> 01:13.264
+Or tick several, and run them all at once.
+
+01:13.664 --> 01:19.149
+Let us run one. What an audit needs from you is at the top. Everything else is already filled in.
+
+01:19.329 --> 01:22.875
+Audits only read. They change nothing in Active Directory.
+
+01:23.055 --> 01:27.301
+The answer comes first. Six service accounts, and three need attention.
+
+01:27.481 --> 01:30.170
+Red means look at this one first. Open it.
+
+01:30.350 --> 01:37.453
+It has domain admin rights, a password that is five years old, and no owner. Each problem comes with what to do next.
+
+01:37.633 --> 01:42.915
+Need answers from others? Open the results in Excel, with columns for their decisions.
+
+01:43.095 --> 01:48.598
+Save the audit, and Home will tell you when to run it again. The next report shows what changed.
+
+01:48.998 --> 01:50.719
+Now, who can approve payments?
+
+01:50.899 --> 01:56.902
+Eleven accounts can. Only two were added directly. The other nine get in through groups inside groups.
+
+01:57.082 --> 01:59.510
+The access map shows how those groups connect.
+
+01:59.690 --> 02:06.551
+If anything could not be read, the audit says Incomplete, and shows you what is missing. It never gives you a false pass.
+
+02:06.951 --> 02:11.178
+Next, give it the list of leavers from HR, in Excel or CSV.
+
+02:11.358 --> 02:16.755
+It finds accounts that still work, were turned off late, or were used after the person left.
+
+02:16.935 --> 02:22.010
+Jordan left two months ago. The account is still active, and someone signed in with it.
+
+02:22.410 --> 02:28.950
+Least privilege finds rights nobody remembers giving, and people who hold two duties that should never mix.
+
+02:29.130 --> 02:34.745
+This old service account is in no admin group. Yet it can copy every password in the domain.
+
+02:35.145 --> 02:39.970
+For a quick question, use Look up. Type a name, an email or an employee ID.
+
+02:40.150 --> 02:43.783
+You get their details, every group they are in, and their managers.
+
+02:43.963 --> 02:48.219
+Groups work too, for one or for hundreds. Then export it all to Excel.
+
+02:48.619 --> 02:52.352
+Found a problem? Fix it here. Search for the person or the group.
+
+02:52.532 --> 02:59.062
+Add or remove access, turn an account on or off, or correct details like the title or the manager.
+
+02:59.242 --> 03:03.333
+Lena is disabled, but she is still in a finance team. Take her out.
+
+03:03.513 --> 03:08.204
+You see the exact change first. Give a reason, and confirm that you are approved.
+
+03:08.384 --> 03:12.080
+The tool then reads Active Directory again, to be sure it worked.
+
+03:12.260 --> 03:16.645
+It is all in History: who, what, when and why. Made a mistake? Put it back.
+
+03:16.825 --> 03:20.597
+And if you do not have permission, it says so, and nothing changes.
+
+03:20.777 --> 03:23.667
+It never creates or deletes an account or a group.
+
+03:24.067 --> 03:28.227
+Do people still need their access? Start a review, and choose who decides.
+
+03:28.407 --> 03:34.515
+You get one Excel file for each manager, with only their own people in it. You send the files yourself.
+
+03:34.695 --> 03:38.031
+Load the answers, remove what was refused, and sign it off.
+
+03:38.211 --> 03:42.707
+That saves one file with who decided what, and proof that the access is gone.
+
+03:43.107 --> 03:52.861
+Getting ready for an auditor? Pick ISO 27001, PCI DSS, SOX or CIS Controls, or write your own checklist.
+
+03:53.041 --> 03:56.988
+Every requirement shows its latest evidence, and what is still open.
+
+03:57.168 --> 04:00.838
+It collects evidence. It does not make you compliant by itself.
+
+04:01.238 --> 04:05.569
+Working with several domains? Add them once, and every audit covers them all.
+
+04:05.749 --> 04:09.671
+There is a dark theme, and answers to common questions are built in.
+
+04:09.851 --> 04:14.091
+Have an idea, or found a problem? Open a ticket, right from the tool.
+
+04:14.491 --> 04:17.504
+You can check how it works, because all the code is open.
+
+04:17.684 --> 04:23.762
+It runs with your own rights, and never more. It stores no passwords, and sends nothing to the internet.
+
+04:23.942 --> 04:27.098
+And in read-only mode, it cannot change anything at all.
+
+04:27.498 --> 04:34.306
+FyzAudit, created by Fyzur Rahman. Download it on GitHub, and try the demo company first.

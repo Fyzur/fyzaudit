@@ -1,0 +1,14 @@
+name: Question
+description: Something is not clear
+title: "Question: "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: The tool answers common questions under About, Questions. Issues are public, so please leave out real names, domains and your company's name.
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true

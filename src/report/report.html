@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access review</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 29.500V5h19" fill="none" stroke="currentColor" stroke-width="5.500"/><path d="M12.500 17.500l5.500 5.500L28.500 12.500" fill="none" stroke="#8ea6ff" stroke-width="4.500"/></svg>
+      <span id="brand"></span>
+    </div>
+    <nav aria-label="Report sections">
+      <button type="button" data-view="overview"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>Overview</button>
+      <button type="button" data-view="people"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="6.5" r="3"/><path d="M2.5 17c0-3.5 2.2-5.5 5.500-5.500s5.500 2 5.500 5.500M13 4a3 3 0 0 1 0 5M15 12c1.700.8 2.500 2.600 2.500 5"/></svg><span class="lbl" id="navwho">People</span> <span id="npeople"></span></button>
+      <button type="button" data-view="map"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 7.500h5v5h-5zM12.500 2.500h5v5h-5zM12.500 12.500h5v5h-5zM7.500 10h2.500M12.500 5H10v10h2.500"/></svg>Access map</button>
+      <button type="button" data-view="change" id="navchange" hidden><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h12M11.500 3.500L15 7l-3.500 3.500M17 13H5M8.500 9.500L5 13l3.500 3.500"/></svg>Changes <span id="nchange"></span></button>
+      <button type="button" data-view="check"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6.500 10.200l2.500 2.500 4.800-5.400"/></svg>Data check <span id="ncheck"></span></button>
+      <button type="button" data-view="evidence"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.500h8l4 4v11H4zM12 2.500v4h4M7 10.500h6M7 13.500h6"/></svg>Evidence</button>
+    </nav>
+    <div class="railfoot">
+      <button type="button" id="theme">Dark theme</button>
+      <button type="button" id="print">Print or save as PDF</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div><h1 id="title">Access review</h1><p id="sub"></p></div>
+      <div class="topright"><span id="demo" class="demo" hidden>Demo data, nobody here is real</span><span id="stamp" class="stamp"></span></div>
+    </header>
+    <main>
+      <section class="view" id="v-overview" aria-label="Overview">
+        <div class="lead"><h2 id="lead"></h2><p id="leadnote"></p></div>
+        <div class="panel"><div class="phead"><h3 id="poph">Everyone with access</h3><p id="popp">Select an account to see how it got access.</p></div><div id="pop"></div></div>
+        <div class="two">
+          <div class="panel"><div class="phead"><h3>What needs a decision</h3></div><ul id="findings"></ul></div>
+          <div>
+          <div class="panel"><div class="phead"><h3 id="sideh">Groups audited</h3></div><div id="groupcards"></div></div>
+          <div class="panel" id="controlbox" hidden><div class="phead"><h3 id="controlh"></h3></div><div id="controls"></div></div></div>
+        </div>
+      </section>
+      <section class="view" id="v-people" aria-label="People">
+        <div class="tools">
+          <label>Search <input id="fsearch" type="search" placeholder="Name, account, title or reason"></label>
+          <label id="fgroupbox">Group <select id="fgroup"></select></label>
+          <div class="seg" id="flevel" role="group" aria-label="Level"></div>
+          <button type="button" id="chip" class="chip" hidden></button>
+          <span id="count" role="status"></span>
+        </div>
+        <div class="split">
+          <div class="panel tablewrap"><table id="people"><thead><tr><th>Level</th><th>Name</th><th id="col3">Access to</th><th>Why it is flagged</th><th class="last">Last sign-in</th></tr></thead><tbody></tbody></table>
+            <button id="more" type="button" hidden>Show more</button></div>
+          <aside id="detail" class="panel detail" aria-label="Account details" tabindex="-1"></aside>
+        </div>
+      </section>
+      <section class="view" id="v-map" aria-label="Access map">
+        <div class="tools"><label>Group <select id="mgroup"></select></label><p class="hint">The audited group is on the left. Everyone in a group to its right gets the same access. Select a group to list its people.</p></div>
+        <div class="panel mapwrap"><div id="map"></div></div>
+        <div class="legend" id="legend"></div>
+      </section>
+      <section class="view" id="v-change" aria-label="Changes">
+        <div class="lead"><h2 id="chlead"></h2><p id="chnote"></p></div>
+        <div class="panel tablewrap"><table id="changes"><thead><tr><th>Change</th><th>Name</th><th>Access to</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section class="view" id="v-check" aria-label="Data check">
+        <div class="lead"><h2 id="checklead"></h2><p id="checknote">Each group is read two ways: the member list AD keeps, and a search for every account that points back to the group. The two should match.</p></div>
+        <ul id="warnings"></ul>
+        <div class="panel tablewrap"><table id="checks"><thead><tr><th>Group</th><th>Part of</th><th class="n">Listed in AD</th><th class="n">Read</th><th class="n">Primary group</th><th class="n">Not readable</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section class="view" id="v-evidence" aria-label="Evidence">
+        <div class="lead"><h2>How this was produced</h2><p>Read-only. Nothing in Active Directory was changed.</p></div>
+        <div class="panel"><dl id="run"></dl></div>
+        <div class="panel tablewrap"><div class="phead"><h3>Exact queries</h3></div><table id="queries"><thead><tr><th>Purpose</th><th>LDAP filter</th><th class="n">Returned</th></tr></thead><tbody></tbody></table></div>
+        <p class="hint">Last sign-in comes from lastLogonTimestamp, which can be up to 14 days behind. Flags show a reviewer where to look first. They are not decisions. File hashes are in manifest.json.</p>
+      </section>
+    </main>
+  </div>
+</div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

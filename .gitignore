@@ -1,0 +1,9 @@
+# Audits hold real people. Never commit them.
+Audit_*/
+history.jsonl
+*.xlsx
+*.csv
+manifest.json
+members.json
+Review_*/
+library.json

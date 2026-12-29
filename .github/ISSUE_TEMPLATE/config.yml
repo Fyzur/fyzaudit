@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Fyzur/fyzaudit/security/advisories/new
+    about: Please report security problems privately, not as an issue.
+  - name: Send a private message
+    url: https://fyzurrahman.com/
+    about: Use the contact form if you do not want your message to be public.

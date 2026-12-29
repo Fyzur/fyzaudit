@@ -1,0 +1,32 @@
+name: Problem
+description: Something is broken or wrong
+title: "Problem: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out real names, account names, domains and your company's name, also in pictures. For a security problem, use the private report instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FyzAudit version
+      description: It is on the About page.
+    validations:
+      required: true
+  - type: input
+    id: shell
+    attributes:
+      label: PowerShell and Windows version
+      placeholder: PowerShell 5.1, Windows Server 2025
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Does it also happen with the demo company?
+      options: ["Yes", "No", "I have not tried"]

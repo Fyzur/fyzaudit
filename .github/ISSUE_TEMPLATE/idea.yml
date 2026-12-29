@@ -1,0 +1,21 @@
+name: Idea
+description: Something to add or change
+title: "Idea: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping to make FyzAudit better. Issues are public, so please leave out real names, account names, domains and your company's name.
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you add or change?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: When would you use it?
+      description: What are you trying to do, and how do you do it today?
+    validations:
+      required: true
