@@ -3,13 +3,13 @@
 <img src="docs/banner.png" alt="FyzAudit. See who has access. Fix what is risky. Prove it." width="100%">
 
 [![Tests](https://github.com/Fyzur/fyzaudit/actions/workflows/test.yml/badge.svg)](https://github.com/Fyzur/fyzaudit/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/v/release/Fyzur/fyzaudit?include_prereleases&color=2b4bc4)](https://github.com/Fyzur/fyzaudit/releases)
+[![Release](https://img.shields.io/github/v/release/Fyzur/fyzaudit?color=2b4bc4)](https://github.com/Fyzur/fyzaudit/releases)
 [![License](https://img.shields.io/badge/license-Apache_2.0-2b4bc4)](LICENSE)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1_and_7-2b4bc4)](#start-it)
 
 **FyzAudit audits Active Directory, shows how each person got their access, helps you fix what is risky, and keeps the evidence your auditor asks for.**
 
-[**Download**](https://github.com/Fyzur/fyzaudit/releases) · [**Website**](https://fyzur.github.io/fyzaudit/) · [**Video tour**](https://fyzur.github.io/fyzaudit/#video) · [**Suggest something**](https://github.com/Fyzur/fyzaudit/issues/new/choose)
+[**Download**](https://github.com/Fyzur/fyzaudit/releases/latest) · [**Website**](https://fyzur.github.io/fyzaudit/) · [**Video tour**](https://fyzur.github.io/fyzaudit/#video) · [**Suggest something**](https://github.com/Fyzur/fyzaudit/issues/new/choose)
 
 [![Watch the full tour, 4 minutes and 36 seconds, with a voice and subtitles](docs/video.jpg)](https://fyzur.github.io/fyzaudit/#video)
 
@@ -32,7 +32,7 @@ It is free for people and companies, and all the code is open.
 
 You need Windows, PowerShell 5.1 or 7, and Edge or Chrome. For a real domain you also need Microsoft's ActiveDirectory module (RSAT).
 
-1. Download `FyzAudit.zip` from the [newest release](https://github.com/Fyzur/fyzaudit/releases).
+1. Download `FyzAudit.zip` from the [newest release](https://github.com/Fyzur/fyzaudit/releases/latest).
 2. Right-click it, choose **Properties**, tick **Unblock**, then extract it.
 3. Double-click **Start-FyzAudit.cmd**.
 4. To try everything with made-up data, open **Domains** and choose **Demo company**. No domain needed.
@@ -152,7 +152,7 @@ By any of these: a registered service name (SPN), being a managed service accoun
 ## Limits
 
 - It is made for Active Directory. Entra ID is not supported.
-- It is new, and not yet widely used on real domains. Try it in a lab or with `-ReadOnly` first.
+- It is new. I have tested it in my own lab domain, but it is not yet widely used on real company domains. Try it in a lab or with `-ReadOnly` first.
 - Some settings are hidden from ordinary accounts. The report says so when that happens.
 - The date an account was disabled is when its settings last changed, so treat it as a guide.
 - Least privilege reads permissions on the domain, its OUs and the admin template, not on every single object.
